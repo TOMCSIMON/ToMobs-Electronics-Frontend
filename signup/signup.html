@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Your Account</title>
+    <link rel="stylesheet" href="signup.css">
+</head>
+
+<body>
+
+    <div class="signup-container">
+        <div id="success-toast" class="success-toast" style="display: none;">
+            Registration Successful! Redirecting...
+        </div>
+        <h1>Create Your Account</h1>
+
+        <form id="signup-form">
+            <div class="input-group">
+                <label for="username">Username</label>
+                <div class="input-wrapper">
+                    <img src="/icons/profile.svg" alt="icon" class="input-icon">
+                    <input type="text" id="username" placeholder="Enter your username">
+                </div>
+                <span class="error-message" id="username-error"></span>
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email</label>
+                <div class="input-wrapper">
+                    <img src="/icons/email.png" alt="icon" class="input-icon">
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+                <span class="error-message" id="email-error"></span>
+            </div>
+
+            <div class="input-group">
+                <label for="phone">Phone</label>
+                <div class="input-wrapper">
+                    <img src="/icons/telephone.png" alt="icon" class="input-icon">
+                    <input type="tel" id="phone" placeholder="Enter your phone number">
+                </div>
+                <span class="error-message" id="phone-error"></span>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <img src="/icons/padlock.png" alt="icon" class="input-icon">
+                    <input type="password" id="password" placeholder="Enter your password">
+                    <img src="/icons/hide.png" alt="toggle" class="eye-icon" id="toggle-password">
+                </div>
+                <span class="error-message" id="password-error"></span>
+            </div>
+
+            <div class="input-group">
+                <label for="confirm-password">Confirm Password</label>
+                <div class="input-wrapper">
+                    <img src="/icons/padlock.png" alt="icon" class="input-icon">
+                    <input type="password" id="confirm-password" placeholder="Enter your password">
+                    <img src="/icons/hide.png" alt="toggle" class="eye-icon" id="toggle-confirm-password">
+                </div>
+                <span class="error-message" id="confirm-password-error"></span>
+            </div>
+
+            <button type="submit" class="btn-signup">Signup</button>
+        </form>
+
+        <div class="divider">OR</div>
+
+        <button class="btn-google">
+            <img src="/icons/google.png" alt="G" class="google-icon">
+            Continue with Google
+        </button>
+
+        <p class="footer-text">
+            Already have an Account? <a href="login.html">Login now</a>
+        </p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script src="signup.js"></script>
+</body>
+
+</html>
