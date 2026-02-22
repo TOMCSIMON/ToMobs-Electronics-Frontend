@@ -1,15 +1,4 @@
-// Toggle password visibility
-const togglePassword = document.querySelector('#toggle-password');
-const password = document.querySelector('#password');
-
-togglePassword.addEventListener('click', function () {
-    const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
-    password.setAttribute('type', type);
-    // Toggle icon src between hide and view if you have both
-    this.src = type === 'password' ? '/icons/hide.png' : '/icons/view.png';
-});
-
-//Handle the login request
+// Handle the login request
 const loginForm = document.getElementById('login-form');
 
 loginForm.addEventListener('submit', async (e) => {
@@ -19,12 +8,32 @@ loginForm.addEventListener('submit', async (e) => {
     const password = document.getElementById('password').value;
 
     try {
-        const res = await axios.post('http://localhost:8080/api/auth/login', { email, password });
-        if (res.data.success) {
-            localStorage.setItem(res.data)
+        // Send request to your Spring Boot backend
+        const res = await axios.post('http://localhost:8080/api/auth/login', { 
+            email, 
+            password 
+        });
+
+        // The backend returns a JwtResponse with 'token' and 'roles'
+        if (res.data && res.data.token) {
+            
+            // 1. Store the JWT token for future API calls
+            localStorage.setItem('token', res.data.token);
+            
+            // 2. Store the roles (useful for conditional UI later)
+            localStorage.setItem('roles', JSON.stringify(res.data.roles));
+
+            // 3. Simple redirection to the home page
+            // Use '../index.html' if your login.js is inside a subfolder
+            window.location.href = '../index.html'; 
         }
-        window.location.href = 'index.html';
+
     } catch (error) {
-        alert("Connection failed. Please check if the backend server is running.");
+        // Check if the error came from the server (like 401 Unauthorized)
+        if (error.response) {
+            alert("Login Failed: " + (error.response.data.message || "Invalid credentials"));
+        } else {
+            alert("Connection failed. Please check if the Spring Boot server is running.");
+        }
     }
 });
