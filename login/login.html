@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ToMobs</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <h1 class="title">Continue to Your Account</h1>
+
+        <form id="login-form">
+            <div class="input-group">
+                <label for="email">Email</label>
+                <div class="input-wrapper">
+                    <img src="/icons/email.png" alt="email" class="input-icon">
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <img src="/icons/padlock.png" alt="password" class="input-icon">
+                    <input type="password" id="password" placeholder="Enter your Password" required>
+                    <img src="/icons/hide.png" alt="toggle" class="eye-icon" id="toggle-password">
+                </div>
+            </div>
+
+            <div class="forgot-password">
+                <a href="#">Forgot the password?</a>
+            </div>
+
+            <button type="submit" class="btn-login">Login</button>
+        </form>
+
+        <div class="divider">
+            <span>OR</span>
+        </div>
+
+        <button class="btn-google">
+            <img src="/icons/google.png" alt="G" class="google-icon">
+            continue with Google
+        </button>   
+
+        <p class="footer-text">
+            Dont have an account? <a href="/signup/signup.html">signup now</a>
+        </p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script src="login.js"></script>
+</body>
+</html>
