@@ -62,7 +62,7 @@
 .search-img-icon {
     width: 16px;
     height: 16px;
-    filter: invert(1); /* വെള്ള നിറമാക്കാൻ */
+    filter: invert(1); 
 }
 
 .nav-icons {
