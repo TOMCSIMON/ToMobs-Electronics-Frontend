@@ -25,7 +25,7 @@ loginForm.addEventListener('submit', async (e) => {
 
             // 3. Simple redirection to the home page
             // Use '../index.html' if your login.js is inside a subfolder
-            window.location.href = '../index.html'; 
+            window.location.href = '../user-homepage.html'; 
         }
 
     } catch (error) {
