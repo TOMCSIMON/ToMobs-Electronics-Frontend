@@ -5,6 +5,7 @@ async function loadNavbar() {
         document.getElementById('navbar-placeholder').innerHTML = data;
 
         setupMobileMenu();
+        setupSearch();
     } catch (error) {
         console.error('Error loading the navbar:', error);
     }
@@ -23,10 +24,32 @@ function setupMobileMenu() {
         });
     }
 
-
     document.addEventListener('click', () => {
         if (menu) menu.classList.remove('active');
     });
+}
+
+function setupSearch() {
+    const searchInput = document.getElementById('search-input');
+    const clearBtn = document.getElementById('clear-search');
+
+    if (searchInput && clearBtn) {
+        
+        searchInput.addEventListener('input', () => {
+            if (searchInput.value.length > 0) {
+                clearBtn.style.visibility = 'visible';
+            } else {
+                clearBtn.style.visibility = 'hidden';
+            }
+        });
+
+        
+        clearBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            clearBtn.style.visibility = 'hidden';
+            searchInput.focus();
+        });
+    }
 }
 
 loadNavbar();
