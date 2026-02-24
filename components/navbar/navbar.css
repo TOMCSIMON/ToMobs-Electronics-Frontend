@@ -78,6 +78,88 @@
     cursor: pointer;
 }
 
+/* Dropdown Container */
+.profile-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* The Popup Menu Styling */
+.dropdown-content {
+    display: none; 
+    position: absolute;
+    right: 0;
+    background-color: #1a1a1a; 
+    min-width: 280px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.5);
+    border-radius: 8px;
+    padding: 10px 0;
+    z-index: 1100;
+    margin-top: 10px;
+}
+
+/* Hover effect for Desktop */
+.profile-dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Menu Item Styling */
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.menu-item:hover {
+    background-color: #333;
+}
+
+.menu-item img {
+    width: 24px;
+    height: 24px;
+    margin-right: 15px;
+    filter: invert(1);
+}
+
+.menu-text strong {
+    display: block;
+    font-size: 0.95rem;
+}
+
+.menu-text span {
+    font-size: 0.75rem;
+    color: #aaa;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #333;
+    margin: 5px 0;
+}
+
+/* Mobile Side Menu Styling */
+@media (max-width: 768px) {
+    .dropdown-content.active {
+        display: block;
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        width: 80%;
+        margin-top: 0;
+        border-radius: 0;
+        animation: slideIn 0.3s forwards;
+    }
+
+    @keyframes slideIn {
+        from { transform: translateX(100%); }
+        to { transform: translateX(0); }
+    }
+}
+
 .cart {
     position: relative;
 }
